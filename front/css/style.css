@@ -1,0 +1,324 @@
+/* =========================================================
+   Estilos compartidos por todos los módulos del proyecto GPP
+   Cada módulo pone en su css/<modulo>.css solo lo propio.
+   ========================================================= */
+
+/* Colores del proyecto */
+:root {
+    --azul: #164b80;
+    --azul-oscuro: #0f3a63;
+    --azul-claro: #e4eef8;
+    --fondo: #f0f4f8;
+    --texto: #263445;
+    --texto-suave: #5d6f84;
+    --borde: #d5dfea;
+    --verde: #2e9b5a;
+    --rojo: #d64545;
+    --amarillo: #e0a106;
+}
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    margin: 0;
+}
+
+a {
+    color: var(--azul);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Encabezado */
+.encabezado {
+    background-color: var(--azul);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+.encabezado h1 {
+    margin: 0;
+}
+
+.encabezado p {
+    margin: 5px 0 0;
+}
+
+/* Menú principal (los 6 módulos) */
+.menu ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 18px;
+    color: var(--azul);
+    text-decoration: none;
+}
+
+.menu a.activo,
+.menu a:hover {
+    background-color: var(--azul);
+    color: #ffffff;
+}
+
+/* Pestañas internas de un módulo (páginas o vistas)
+   Ocupan todo el ancho y se reparten en partes iguales,
+   sin importar si son 2, 3 o 4 pestañas. */
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.pestanas > a,
+.pestanas > button {
+    flex: 1 1 140px;
+    margin: 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--azul);
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pestanas > a:hover,
+.pestanas > button:hover {
+    background-color: var(--azul-claro);
+    opacity: 1;
+}
+
+.pestanas > .activo,
+.pestanas > .activo:hover {
+    background-color: var(--azul);
+    color: #ffffff;
+}
+
+/* Contenido */
+.contenido {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+/* Tarjetas de módulos (página de inicio) */
+.modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.modulos .tarjeta {
+    margin-bottom: 0;
+}
+
+.modulos h3 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+/* Barra de búsqueda y acciones */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.barra input,
+.barra select {
+    width: auto;
+    margin: 0;
+}
+
+/* Tablas */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid var(--borde);
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--azul);
+    color: #ffffff;
+}
+
+/* Formularios */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    font-family: inherit;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+}
+
+input[type=checkbox] {
+    width: auto;
+}
+
+/* Botones */
+button,
+.boton {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--azul);
+    color: #ffffff;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.boton:hover {
+    opacity: 0.85;
+}
+
+.boton.secundario {
+    background-color: #8a99ab;
+}
+
+.boton.peligro {
+    background-color: var(--rojo);
+}
+
+.boton.chico,
+td button {
+    margin-top: 0;
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.barra button {
+    margin-top: 0;
+}
+
+/* Avisos */
+.alerta {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border-left: 4px solid;
+}
+
+.alerta.ok {
+    background-color: #dcf3e5;
+    border-color: var(--verde);
+}
+
+.alerta.error {
+    background-color: #fbe1e1;
+    border-color: var(--rojo);
+}
+
+.alerta.info {
+    background-color: var(--azul-claro);
+    border-color: var(--azul);
+    word-break: break-all;
+}
+
+/* Etiquetas de estado */
+.etiqueta {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    background-color: var(--azul-claro);
+}
+
+.etiqueta.activo {
+    background-color: #dcf3e5;
+    color: #1f7a43;
+}
+
+.etiqueta.inactivo {
+    background-color: #fbe1e1;
+    color: #b03030;
+}
+
+/* Ventanas modales */
+dialog {
+    width: min(560px, 92vw);
+    border: none;
+    border-top: 4px solid var(--azul);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Pie */
+.pie {
+    text-align: center;
+    padding: 15px;
+    color: var(--texto-suave);
+}

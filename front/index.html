@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPP - Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Prácticas Preprofesionales</h1>
+        <p>Grupo G05</p>
+    </header>
+
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html" class="activo">Inicio</a></li>
+            <!-- Módulo 1 -->
+            <li><a href="usuarios-seguridad/index.html">Usuarios</a></li>
+            <!-- Módulo 2 -->
+            <li><a href="empresas-convenios/index.html">Empresas</a></li>
+            <!-- Módulo 3 -->
+            <li><a href="estudiantes-postulaciones/index.html">Estudiantes</a></li>
+            <!-- Módulo 4 -->
+            <li><a href="asignacion-tutores/index.html">Asignaciones</a></li>
+            <!-- Módulo 5 -->
+            <li><a href="seguimiento-horas/index.html">Horas</a></li>
+            <!-- Módulo 6 -->
+            <li><a href="reportes-validacion/index.html">Reportes</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenido">
+        <section class="tarjeta">
+            <h2>Bienvenido</h2>
+            <p>Plataforma para administrar convenios, asignación de estudiantes, seguimiento de horas prácticas,
+                reportes y validación institucional.</p>
+        </section>
+
+        <section class="modulos">
+            <article class="tarjeta">
+                <h3>1. Usuarios y seguridad</h3>
+                <p>Usuarios, roles, permisos, inicio de sesión y bitácora.</p>
+                <a href="usuarios-seguridad/index.html">Ir al módulo</a>
+            </article>
+            <article class="tarjeta">
+                <h3>2. Empresas y convenios</h3>
+                <p>Empresas, representantes, convenios y vacantes.</p>
+                <a href="empresas-convenios/index.html">Ir al módulo</a>
+            </article>
+            <article class="tarjeta">
+                <h3>3. Estudiantes y postulaciones</h3>
+                <p>Registro de estudiantes y aprobación o rechazo de postulaciones.</p>
+                <a href="estudiantes-postulaciones/index.html">Ir al módulo</a>
+            </article>
+            <article class="tarjeta">
+                <h3>4. Asignación y tutores</h3>
+                <p>Asignación a empresa y vacante con tutor académico y empresarial.</p>
+                <a href="asignacion-tutores/index.html">Ir al módulo</a>
+            </article>
+            <article class="tarjeta">
+                <h3>5. Seguimiento de horas</h3>
+                <p>Registro de horas y actividades, y cálculo del avance.</p>
+                <a href="seguimiento-horas/index.html">Ir al módulo</a>
+            </article>
+            <article class="tarjeta">
+                <h3>6. Reportes y validación</h3>
+                <p>Validación institucional, certificados y reportes.</p>
+                <a href="reportes-validacion/index.html">Ir al módulo</a>
+            </article>
+        </section>
+
+        <!-- Módulo 1: flujo -->
+        <section class="tarjeta">
+            <h2>Módulo 1: Gestión de usuarios y seguridad</h2>
+            <p>Flujo del módulo:</p>
+            <ol>
+                <li><strong>Inicio de sesión:</strong> el usuario entra con su correo y contraseña. Los intentos fallidos quedan en la bitácora.</li>
+                <li><strong>Recuperación de contraseña:</strong> si la olvida, genera un enlace válido por 1 hora y define una nueva clave.</li>
+                <li><strong>Inicio:</strong> el menú muestra solo las opciones que su rol tiene permitidas.</li>
+                <li><strong>Usuarios:</strong> se registran, modifican, eliminan y consultan usuarios, asignándoles un rol.</li>
+                <li><strong>Roles y permisos:</strong> se define qué puede ver, crear, editar o eliminar cada rol en cada módulo del sistema.</li>
+                <li><strong>Bitácora:</strong> se consultan las acciones realizadas, con filtros por acción y usuario.</li>
+            </ol>
+            <p><a href="usuarios-seguridad/index.html">Ir al módulo</a></p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 Grupo G05</p>
+    </footer>
+</body>
+</html>

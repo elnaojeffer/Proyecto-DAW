@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gpp_php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      PORT: 80
+      APP_ENV: local
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: gpp_daw
+      DB_USER: gpp_user
+      DB_PASS: gpp_pass
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: gpp_mysql
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: gpp_daw
+      MYSQL_USER: gpp_user
+      MYSQL_PASSWORD: gpp_pass
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - gpp_mysql_data:/var/lib/mysql
+      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: gpp_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: gpp_user
+      PMA_PASSWORD: gpp_pass
+    depends_on:
+      - db
+
+volumes:
+  gpp_mysql_data:
