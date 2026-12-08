@@ -16,7 +16,7 @@
     <nav class="menu">
         <ul>
             <li><a href="../index.html">Inicio</a></li>
-            <li><a href="../usuarios-seguridad/index.html">Usuarios</a></li>
+            <li><a href="../usuarios-seguridad/usuarios.html">Usuarios</a></li>
             <li><a href="../empresas-convenios/index.html">Empresas</a></li>
             <li><a href="../estudiantes-postulaciones/index.html">Estudiantes</a></li>
             <li><a href="../asignacion-tutores/index.html">Asignaciones</a></li>
@@ -26,8 +26,10 @@
     </nav>
 
     <main class="contenido">
+        <div id="alerta-reportes"></div>
         <section class="tarjeta">
             <h2>Validación institucional</h2>
+            <div class="tabla-contenedor">
             <table>
                 <thead>
                     <tr>
@@ -37,6 +39,7 @@
                         <th>Horas</th>
                         <th>Evaluación</th>
                         <th>Estado</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -66,23 +69,37 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </section>
 
         <section class="tarjeta">
-            <h2>Validar práctica</h2>
+            <h2>Validar práctica (Crear / Editar)</h2>
             <form>
                 <label for="estudiante">Estudiante</label>
                 <select id="estudiante">
                     <option>María López</option>
                     <option>Carlos Mora</option>
                     <option>Andrea Ruiz</option>
+                    <option>Luis Martínez</option>
                 </select>
+
+                <label for="carrera">Carrera</label>
+                <input type="text" id="carrera" placeholder="Ej: Ingeniería en Software" value="Ingeniería en Software">
+
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" placeholder="Ej: Banco del Pacífico" value="Banco del Pacífico">
+
+                <label for="horas">Horas validadas</label>
+                <input type="text" id="horas" placeholder="Ej: 240 / 240" value="240 / 240">
+
+                <label for="evaluacion">Evaluación (sobre 10)</label>
+                <input type="text" id="evaluacion" placeholder="Ej: 9.2" value="9.0">
 
                 <label for="observacion">Observaciones</label>
                 <textarea id="observacion" rows="3"></textarea>
 
-                <button type="button">Aprobar</button>
-                <button type="button">Rechazar</button>
+                <button type="button" id="btn-aprobar" class="boton">Aprobar</button>
+                <button type="button" id="btn-rechazar" class="boton peligro">Rechazar</button>
             </form>
         </section>
 
@@ -97,9 +114,9 @@
                     <option>Por periodo</option>
                 </select>
 
-                <button type="button">Exportar PDF</button>
-                <button type="button">Exportar Excel</button>
-                <button type="button">Generar certificado</button>
+                <button type="button" id="btn-pdf" class="boton">Exportar PDF</button>
+                <button type="button" id="btn-excel" class="boton">Exportar Excel</button>
+                <button type="button" id="btn-certificado" class="boton secundario">Generar certificado</button>
             </form>
         </section>
     </main>
@@ -108,6 +125,7 @@
         <p>© 2026 Grupo G05 · Jefferson Palma Coloma</p>
     </footer>
 
+    <script src="../js/sesion.js"></script>
     <script src="js/reportes.js"></script>
 </body>
 </html>

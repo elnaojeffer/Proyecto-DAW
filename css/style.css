@@ -316,6 +316,27 @@ dialog h2 {
     gap: 10px;
 }
 
+/* Barra de sesión global y caja de login */
+.barra-sesion {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#caja-login {
+    max-width: 440px;
+    margin: 24px auto;
+}
+
+#info-demo {
+    margin-top: 14px;
+    font-size: 0.9rem;
+}
+
 /* Pie */
 .pie {
     text-align: center;

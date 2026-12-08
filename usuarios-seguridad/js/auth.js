@@ -4,7 +4,26 @@
 const SESION_KEY = 'practicas_sesion';
 
 function sesion() {
-  try { return JSON.parse(sessionStorage.getItem(SESION_KEY)); } catch (e) { return null; }
+  try {
+    const local = JSON.parse(sessionStorage.getItem(SESION_KEY));
+    if (local) return local;
+    const globalRaw = localStorage.getItem('gpp_sesion_activa');
+    if (globalRaw) {
+      const g = JSON.parse(globalRaw);
+      const todosPermisos = [
+        'usuarios.ver','usuarios.crear','usuarios.editar','usuarios.eliminar',
+        'roles.ver','roles.crear','roles.editar','roles.eliminar',
+        'bitacora.ver',
+        'empresas.ver','empresas.crear','empresas.editar','empresas.eliminar',
+        'estudiantes.ver','estudiantes.crear','estudiantes.editar','estudiantes.eliminar',
+        'asignaciones.ver','asignaciones.crear','asignaciones.editar','asignaciones.eliminar',
+        'horas.ver','horas.crear','horas.editar','horas.eliminar',
+        'reportes.ver','reportes.crear','reportes.editar','reportes.eliminar'
+      ];
+      return { id: g.id, nombre: g.nombre, email: g.correo, rolId: g.id, rol: g.rol, permisos: todosPermisos };
+    }
+    return null;
+  } catch (e) { return null; }
 }
 
 function can(modulo, accion) {
@@ -13,7 +32,7 @@ function can(modulo, accion) {
 }
 
 function requiereLogin() {
-  if (!sesion()) { location.href = 'index.html'; return false; }
+  if (!sesion()) { location.href = '../login.html'; return false; }
   return true;
 }
 
@@ -75,5 +94,6 @@ async function login(email, clave) {
 function logout() {
   registrarBitacora('LOGOUT', 'Cierre de sesion');
   sessionStorage.removeItem(SESION_KEY);
-  location.href = 'index.html';
+  localStorage.removeItem('gpp_sesion_activa');
+  location.href = '../login.html';
 }
