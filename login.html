@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | GPP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Prácticas Preprofesionales</h1>
+        <p>Grupo G05 · Acceso al Portal</p>
+    </header>
+
+    <main class="contenido">
+        <section class="tarjeta" id="caja-login">
+            <h2>Iniciar sesión</h2>
+            <div id="zona-alerta"></div>
+
+            <form id="form-login">
+                <label for="correo">Correo institucional</label>
+                <input type="email" id="correo" name="correo" required placeholder="admin@practicas.local">
+
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+
+                <div class="acciones">
+                    <button type="submit" class="boton">Entrar</button>
+                    <button type="button" id="btn-demo" class="boton secundario">Usar datos de prueba</button>
+                </div>
+            </form>
+
+            <div class="alerta info" id="info-demo">
+                <strong>Usuario por defecto:</strong><br>
+                Correo: <code>admin@practicas.local</code><br>
+                Contraseña: <code>Admin12345</code><br>
+                <small>También disponible: <code>coordinador@practicas.local</code> / <code>Admin12345</code></small>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 Grupo G05 — Desarrollo de Aplicaciones Web</p>
+    </footer>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
